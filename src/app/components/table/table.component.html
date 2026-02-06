@@ -1,0 +1,79 @@
+<div class="table">
+
+  <!-- Header -->
+  <div class="table-row table-header">
+    <div class="col checkbox">
+      <input type="checkbox" />
+    </div>
+
+    <div class="col name">Course Name</div>
+    <div class="col category">Category</div>
+    <div class="col instructor">Instructor</div>
+    <div class="col desc">Description</div>
+    <div class="col progress">Progress</div>
+    <div class="col status">Status</div>
+    <div class="col action">Action</div>
+  </div>
+
+  <!-- Rows -->
+  <div class="table-body">
+    <div class="table-row" *ngFor="let course of coursesToDisplay">
+      <div class="col checkbox">
+        <input type="checkbox" />
+      </div>
+
+      <div class="col name">{{ course.courseName }}</div>
+      <div class="col category">{{ course.category }}</div>
+      <div class="col instructor">{{ course.instructor }}</div>
+      <div class="col desc">{{ course.description }}</div>
+      <div class="col progress">
+        <div class="progress-circle" [style.--p]="course.progress">
+          <span>{{ course.progress }}%</span>
+        </div>
+      </div>
+      
+      <div class="col status">{{ course.status }}</div>
+
+      <div class="col action">
+        <button class="action-btn">{{ course.action }}</button>
+      </div>
+    </div>
+  </div>
+  <!-- Pagination -->
+  <div class="pagination-bar">
+
+    <!-- 左侧记录信息 -->
+    <div class="record-info">
+      {{ currentPage * pageSize + 1 }} -
+      {{ currentPage * pageSize + coursesToDisplay.length }}
+      of {{ pagedCourses.flat().length }} records
+    </div>
+
+    <!-- 右侧页码按钮 -->
+    <div class="page-buttons">
+      @for (page of getDisplayedPages(); track $index) {
+    
+        @if (page === '...') {
+          <!-- 省略号：普通文字，不是按钮 -->
+          <span class="page-ellipsis">
+            {{ getPageLabel(page) }}
+          </span>
+        } @else {
+          <!-- 数字页码：按钮 -->
+          <button
+            class="page-btn"
+            [class.active]="page === currentPage"
+            (click)="onPageClick(page)"
+          >
+            {{ getPageLabel(page) }}
+          </button>
+        }
+    
+      }
+    </div>
+
+  </div>
+
+</div>
+
+

@@ -1,0 +1,17 @@
+.layout {
+  display: flex;
+  height: 100vh;
+}
+
+
+.side-menu {
+  width: 260px;
+  flex-shrink: 0;
+}
+
+
+.main-content {
+  flex: 1;
+  background: #f6f7fb;
+  overflow-y: auto;
+}

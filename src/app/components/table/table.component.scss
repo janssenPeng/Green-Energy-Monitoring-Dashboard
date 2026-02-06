@@ -1,0 +1,138 @@
+.table {
+  background: white !important;
+  border-radius: 8px !important;
+  border: 1px solid #dcdcdc !important;
+  overflow: hidden;
+  margin-top: 12px; /* 让表格和标题分离 */
+
+  min-height: calc(100vh - 200px); /* 重点：根据你的页面头部高度调整 */
+  display: flex;
+  flex-direction: column;
+}
+.table-body {
+  flex: 1;           /* 占据剩余空间 */
+}
+
+
+.table-row {
+  display: grid;
+  grid-template-columns:
+    40px
+    1.5fr
+    1fr
+    1fr
+    2fr
+    0.6fr
+    0.8fr
+    0.8fr;
+  padding: 12px 16px;
+  border-bottom: 1px solid #eee;
+  align-items: center;
+  font-size: 14px;
+}
+
+.table-header {
+  background: #f3f3f3 !important;
+  font-weight: 600;
+}
+
+.table-row:hover:not(.table-header) {
+  background: #f9f9f9;
+}
+
+.action-btn {
+  background: transparent;
+  border: none;
+  color: #3b82f6;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* Pagination bar 放在 table 最底下 */
+.pagination-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 12px 16px;
+  background: #fff;
+
+  border-top: 1px solid #e5e5e5;
+  font-size: 14px;
+}
+
+/* 左边文字：记录数 */
+.record-info {
+  color: #555;
+}
+
+/* 右边按钮区域 */
+.page-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 按钮基础样式 */
+.page-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+
+  border: 1px solid #d0d0d0;
+  background: #fff;
+
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+/* hover 效果 */
+.page-btn:hover {
+  background: #f3f3f3;
+}
+
+/* 当前页 */
+.page-btn.active {
+  background: #4b7bfd;
+  border-color: #4b7bfd;
+  color: #fff;
+  font-weight: 600;
+}
+
+.page-ellipsis {
+  padding: 0 4px;
+  font-size: 14px;
+  color: #9ca3af;   // 淡灰色
+  pointer-events: none;
+  cursor: default;
+}
+
+.progress-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  background:
+    conic-gradient(#60c7f8 calc(var(--p) * 1%), #e5f5ff 0);
+  position: relative;
+}
+
+/* 内部白色圆 */
+.progress-circle::before {
+  content: "";
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  background: white;
+  border-radius: 50%;
+}
+
+.progress-circle span {
+  position: relative;
+  z-index: 2;
+  color: #4b5563; /* 深灰色 */
+}

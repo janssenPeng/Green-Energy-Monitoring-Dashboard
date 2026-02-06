@@ -1,0 +1,48 @@
+.header {
+  height: 60px;
+  background: white;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 16px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+/* simple icon button */
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+/* simple search box */
+.search-box {
+  display: flex;
+  align-items: center;
+  padding: 6px 10px;
+  background: #f1f1f1;
+  border-radius: 6px;
+  flex: 1; /* 搜索框占中间所有空间 */
+
+  mat-icon {
+    margin-right: 6px;
+  }
+
+  input {
+    border: none;
+    background: transparent;
+    outline: none;
+  }
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .avatar {
+    font-size: 30px;
+  }
+}

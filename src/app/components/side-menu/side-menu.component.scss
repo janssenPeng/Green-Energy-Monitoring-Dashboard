@@ -1,0 +1,17 @@
+.side-menu {
+  width: 260px;
+  background-color: #273AB5;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-area {
+  padding: 24px;
+  color: white;
+
+  .logo {
+    margin: 0;
+    font-size: 24px;
+  }
+}
